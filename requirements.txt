@@ -1,0 +1,24 @@
+# 树莓派多传感器数据采集系统 - Python依赖
+
+# 摄像头/图像处理
+opencv-python>=4.5.0
+numpy>=1.21.0
+
+# GPIO控制
+RPi.GPIO>=0.7.0
+
+# DHT11温湿度传感器
+Adafruit_DHT>=1.4.0
+
+# Pixhawk MAVLink通信
+pymavlink>=2.4.0
+dronekit>=2.9.0
+
+# 串口通信
+pyserial>=3.5
+
+# 网络通信（已内置，无需安装）
+# socket, threading, struct, json, datetime 均为Python标准库
+
+# 其他工具
+psutil>=5.8.0

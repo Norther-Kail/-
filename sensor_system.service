@@ -1,0 +1,31 @@
+[Unit]
+Description=树莓派多传感器数据采集系统
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/multi_sensor_system
+Environment="PYTHONPATH=/home/pi/multi_sensor_system"
+Environment="PYTHONUNBUFFERED=1"
+
+# 启动命令
+ExecStart=/usr/bin/python3 /home/pi/multi_sensor_system/main.py
+
+# 重启策略
+Restart=always
+RestartSec=5
+
+# 优雅停止
+TimeoutStopSec=10
+KillSignal=SIGTERM
+
+# 日志输出
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=sensor_system
+
+[Install]
+WantedBy=multi-user.target
